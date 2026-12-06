@@ -1,2 +1,0 @@
-# IQRA
-styding Qur'an 
