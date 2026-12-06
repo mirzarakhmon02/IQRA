@@ -1,113 +1,147 @@
+
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IQRA — Learn Quran</title>
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f8f6ed;
- color:#183d32;
-}
-header{
- background:#104c3b;
- color:white;
- padding:20px;
- display:flex;
- justify-content:space-between;
- align-items:center;
-}
-.logo{font-size:27px;font-weight:bold}
-.lang{border:1px solid white;padding:8px;border-radius:8px}
-.hero{
- text-align:center;
- padding:65px 20px;
- background:linear-gradient(145deg,#104c3b,#1d7052);
- color:white;
-}
-.hero h1{font-size:38px;margin:10px}
-.hero p{font-size:17px;line-height:1.6}
-.btn{
- display:inline-block;
- background:#d8b66a;
- color:#183d32;
- padding:14px 25px;
- border-radius:9px;
- text-decoration:none;
- font-weight:bold;
- margin-top:15px;
-}
-section{padding:30px 20px}
-h2{text-align:center}
-.cards{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:14px;
-}
-.card{
- background:white;
- padding:22px 12px;
- border-radius:13px;
- text-align:center;
- box-shadow:0 3px 12px #00000010;
-}
-.card span{font-size:28px}
-footer{
- background:#104c3b;
- color:white;
- text-align:center;
- padding:25px;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IQRA - Learn the Quran</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f8f5;
+      color: #173d32;
+      text-align: center;
+    }
+    header {
+      padding: 22px;
+      background: #123c30;
+      color: white;
+    }
+    nav { margin-top: 10px; }
+    nav button {
+      background: transparent;
+      color: white;
+      border: 1px solid white;
+      padding: 7px 12px;
+      border-radius: 20px;
+      margin: 3px;
+    }
+    .hero { padding: 65px 20px; }
+    h1 { font-size: 42px; }
+    .start {
+      background: #176b50;
+      color: white;
+      padding: 15px 30px;
+      border: 0;
+      border-radius: 8px;
+      font-size: 17px;
+      cursor: pointer;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 3px 12px #00000010;
+    }
+    .card button {
+      padding: 10px 18px;
+      background: #176b50;
+      color: white;
+      border: 0;
+      border-radius: 7px;
+    }
+    #learning { display: none; padding: 25px; }
+  </style>
 </head>
 <body>
 
 <header>
- <div class="logo">☾ IQRA</div>
- <div class="lang">РУС | ENG | UZ</div>
+  <h2>IQRA</h2>
+  <nav>
+    <button onclick="setLanguage('ru')">РУС</button>
+    <button onclick="setLanguage('en')">ENG</button>
+    <button onclick="setLanguage('uz')">UZ</button>
+  </nav>
 </header>
 
-<div class="hero">
- <h1>Learn the Quran</h1>
- <p>Discover the beauty of the Quran.<br>
- Learn, understand and grow every day.</p>
- <a class="btn" href="#learn">Start learning</a>
-</div>
+<section class="hero" id="home">
+  <h1>Learn the Quran</h1>
+  <p>Discover the beauty of the Quran.</p>
+  <p>Learn, understand and grow every day.</p>
+  <button class="start" onclick="startLearning()">
+    Start learning
+  </button>
+</section>
 
-<section id="learn">
- <h2>Explore IQRA</h2>
- <div class="cards">
+<section class="cards" id="cards">
   <div class="card">
-   <span>📖</span>
-   <h3>Read Quran</h3>
-   <p>Read and explore the Quran.</p>
+    <h2>📖 Read Quran</h2>
+    <p>Read and explore the Quran.</p>
+    <button onclick="openLesson('Read Quran')">Open</button>
   </div>
   <div class="card">
-   <span>🌙</span>
-   <h3>Learn Tajweed</h3>
-   <p>Improve your Quran recitation.</p>
+    <h2>🌙 Learn Tajweed</h2>
+    <p>Improve your Quran recitation.</p>
+    <button onclick="openLesson('Learn Tajweed')">Open</button>
   </div>
   <div class="card">
-   <span>🕌</span>
-   <h3>Islamic Studies</h3>
-   <p>Explore Islamic knowledge.</p>
+    <h2>🕌 Islamic Studies</h2>
+    <p>Explore Islamic knowledge.</p>
+    <button onclick="openLesson('Islamic Studies')">Open</button>
   </div>
   <div class="card">
-   <span>🤖</span>
-   <h3>IQRA AI</h3>
-   <p>Your learning assistant.</p>
+    <h2>🤖 IQRA AI</h2>
+    <p>Your learning assistant.</p>
+    <button onclick="openLesson('IQRA AI')">Open</button>
   </div>
- </div>
+</section>
+
+<section id="learning">
+  <h1 id="lessonTitle">Welcome to IQRA</h1>
+  <p id="lessonText">Choose your learning direction.</p>
+  <button class="start" onclick="goHome()">Back to home</button>
 </section>
 
 <footer>
- <h3>IQRA</h3>
- <p>Knowledge for everyone. Free for everyone.</p>
- <p>In Shaa Allah 🌙</p>
+  <p>IQRA — Knowledge for everyone. Free for everyone.</p>
+  <p>In Shaa Allah 🌙</p>
 </footer>
+
+<script>
+function startLearning() {
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('cards').style.display = 'grid';
+  document.getElementById('learning').style.display = 'block';
+  document.getElementById('lessonTitle').innerText = 'Choose your learning direction';
+  document.getElementById('lessonText').innerText = 'Welcome to IQRA!';
+}
+
+function openLesson(name) {
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('cards').style.display = 'none';
+  document.getElementById('learning').style.display = 'block';
+  document.getElementById('lessonTitle').innerText = name;
+  document.getElementById('lessonText').innerText =
+    'Your learning journey starts here. More lessons coming soon!';
+}
+
+function goHome() {
+  document.getElementById('home').style.display = 'block';
+  document.getElementById('cards').style.display = 'grid';
+  document.getElementById('learning').style.display = 'none';
+}
+
+function setLanguage(lang) {
+  alert('Language selected: ' + lang.toUpperCase());
+}
+</script>
 
 </body>
 </html>
